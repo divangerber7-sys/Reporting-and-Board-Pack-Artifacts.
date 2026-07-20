@@ -1,0 +1,725 @@
+
+<style>
+.portfolio-disclaimer{position:sticky;top:0;z-index:9999;width:100%;background:#7A1F1F;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;padding:10px 16px;box-sizing:border-box;text-align:center;border-bottom:3px solid #4a1212}
+.portfolio-disclaimer strong{font-weight:700}
+.portfolio-disclaimer a{color:#ffffff;text-decoration:underline;font-weight:700}
+@media (max-width:640px){.portfolio-disclaimer{font-size:12px;padding:10px 12px}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary);}
+.top-bar{background:var(--color-background-primary);border-bottom:2px solid #C4933F;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:52px;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;}
+.brand{display:flex;align-items:center;gap:10px;}
+.mono{width:30px;height:30px;border:1.5px solid #C4933F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#C4933F;}
+.bn{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.06em;text-transform:uppercase;}
+.bsub{font-size:11px;color:var(--color-text-tertiary);letter-spacing:0.07em;text-transform:uppercase;}
+.mr{text-align:right;}.mn{font-size:12px;font-weight:500;}.mt{font-size:10px;color:#C4933F;letter-spacing:0.06em;text-transform:uppercase;}
+.nav{background:var(--color-background-secondary);display:flex;overflow-x:auto;border-bottom:0.5px solid var(--color-border-tertiary);}
+.nt{padding:11px 14px;font-size:11px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.nt:hover{color:var(--color-text-secondary);}
+.nt.active{color:var(--color-text-primary);border-bottom-color:#C4933F;}
+.pg{display:none;padding:1.5rem;}.pg.active{display:block;}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.pt{font-size:20px;font-weight:500;line-height:1.2;}.ps{font-size:12px;color:var(--color-text-secondary);margin-top:3px;}
+.bdg{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+.bs{background:var(--color-background-success);color:var(--color-text-success);}
+.bw{background:var(--color-background-warning);color:var(--color-text-warning);}
+.bd{background:var(--color-background-danger);color:var(--color-text-danger);}
+.bi{background:var(--color-background-info);color:var(--color-text-info);}
+.bn2{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);}
+.bg2{background:#FAF3E0;color:#854F0B;border:0.5px solid rgba(196,147,63,0.3);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.25rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ct{font-size:13px;font-weight:500;}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.5rem;}
+.met{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;position:relative;overflow:hidden;}
+.met::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:5px;}
+.mv{font-size:24px;font-weight:500;line-height:1;font-family:var(--font-mono);}
+.md{font-size:11px;color:var(--color-text-tertiary);margin-top:3px;}
+.md.up{color:var(--color-text-success);}.md.dn{color:var(--color-text-danger);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);padding:8px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);}
+.tbl td{font-size:12px;padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--color-background-secondary);}
+.blk{border-left:2px solid #C4933F;padding:9px 12px;margin-bottom:9px;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;}
+.bt2{font-size:12px;font-weight:500;margin-bottom:2px;}
+.bb{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.sec{font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:#854F0B;margin-bottom:8px;margin-top:14px;padding-bottom:3px;border-bottom:0.5px solid rgba(196,147,63,0.3);}
+.sec:first-child{margin-top:0;}
+.fld{display:flex;gap:12px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.fld:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);width:155px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;flex:1;line-height:1.5;}
+.alrt{border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1.25rem;display:flex;gap:10px;align-items:flex-start;}
+.abar{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.ac{flex:1;}.at{font-size:12px;font-weight:500;margin-bottom:2px;}.ad{font-size:11px;line-height:1.5;}
+.aw{background:var(--color-background-warning);}.aw .abar{background:var(--color-text-warning);}.aw .at,.aw .ad{color:var(--color-text-warning);}
+.ai{background:var(--color-background-info);}.ai .abar{background:var(--color-text-info);}.ai .at,.ai .ad{color:var(--color-text-info);}
+.as2{background:var(--color-background-success);}.as2 .abar{background:var(--color-text-success);}.as2 .at,.as2 .ad{color:var(--color-text-success);}
+.pbw{width:100%;background:var(--color-border-tertiary);border-radius:3px;height:5px;overflow:hidden;}
+.pb{height:5px;border-radius:3px;}.pbg{background:var(--color-text-success);}.pba{background:var(--color-text-warning);}.pbr{background:var(--color-text-danger);}
+.kri-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.kri-row:last-child{border-bottom:none;}
+.kri-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.kd-g{background:var(--color-text-success);}.kd-a{background:var(--color-text-warning);}.kd-r{background:var(--color-text-danger);}
+.kri-body{flex:1;}
+.kri-name{font-size:12px;font-weight:500;}
+.kri-meta{font-size:11px;color:var(--color-text-secondary);margin-top:1px;}
+.kri-val{font-family:var(--font-mono);font-size:13px;font-weight:500;width:52px;text-align:right;}
+.kri-trend{font-size:12px;width:16px;text-align:center;}
+.cal-event{padding:5px 8px;border-radius:var(--border-radius-md);margin-bottom:5px;font-size:11px;}
+.ce-fsca{background:#E6F1FB;color:#0C447C;border-left:3px solid #185FA5;}
+.ce-sarb{background:#EAF3DE;color:#3B6D11;border-left:3px solid #639922;}
+.ce-fic{background:#FAF3E0;color:#854F0B;border-left:3px solid #C4933F;}
+.ce-board{background:var(--color-background-secondary);color:var(--color-text-primary);border-left:3px solid var(--color-border-secondary);}
+.ce-internalreg{background:#F0EBF8;color:#3F2B7A;border-left:3px solid #7F77DD;}
+.ce-ir{background:#FCEBEB;color:#A32D2D;border-left:3px solid #E24B4A;}
+.risk-owner-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;}
+.ro-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ro-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;}
+.ro-name{font-size:13px;font-weight:500;}
+.ro-dept{font-size:11px;color:var(--color-text-secondary);}
+.ro-risk{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ro-risk:last-child{border-bottom:none;}
+.ro-sev{width:5px;border-radius:2px;align-self:stretch;flex-shrink:0;min-height:30px;}
+.sv-r{background:var(--color-text-danger);}
+.sv-a{background:var(--color-text-warning);}
+.sv-g{background:var(--color-text-success);}
+.ro-risk-body{flex:1;}
+.ro-risk-title{font-size:12px;font-weight:500;margin-bottom:2px;}
+.ro-risk-meta{font-size:11px;color:var(--color-text-secondary);line-height:1.4;}
+.sub-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.sub-row:last-child{border-bottom:none;}
+.sub-body{flex:1;}
+.sub-title{font-size:12px;font-weight:500;}
+.sub-meta{font-size:11px;color:var(--color-text-secondary);margin-top:1px;}
+.rag{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.rag-g{background:var(--color-text-success);}
+.rag-a{background:var(--color-text-warning);}
+.rag-r{background:var(--color-text-danger);}
+.month-header{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:6px;margin-top:14px;}
+.month-header:first-child{margin-top:0;}
+.annual-section{margin-bottom:1.5rem;}
+.annual-title{font-size:14px;font-weight:500;margin-bottom:6px;}
+.annual-score{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;}
+.annual-num{font-family:var(--font-mono);font-size:32px;font-weight:500;}
+.annual-denom{font-size:14px;color:var(--color-text-secondary);}
+.maturity-pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;}
+.mp-l1{background:#FCEBEB;color:#A32D2D;}
+.mp-l2{background:#FAEEDA;color:#854F0B;}
+.mp-l3{background:#FAF3E0;color:#854F0B;}
+.mp-l4{background:#EAF3DE;color:#3B6D11;}
+.mp-l5{background:#E6F1FB;color:#0C447C;}
+</style>
+
+<h2 class="sr-only">Reporting and board pack artifacts — annual GRC programme report, ExCo executive summary, individual risk owner reports, regulatory submissions tracker, KRI dashboard, and group-wide compliance calendar — T. Mahlangu Head of GRC</h2>
+
+<div>
+<div class="portfolio-disclaimer">
+  ⚠ <strong>Fictional company &amp; data — independent portfolio exercise by Divan Gerber.</strong>
+  "Group Holdings (Pty) Ltd" and all individuals named throughout are simulated for demonstration purposes.
+  Not a role held or real employer information.
+  <a href="#about-this-portfolio">Read more</a>
+</div>
+<div class="top-bar">
+  <div class="brand">
+    <div class="mono">TM</div>
+    <div>
+      <div class="bn">Reporting and board pack artifacts</div>
+      <div class="bsub">Annual report · ExCo dashboard · Risk owner reports · Submissions tracker · KRI · Compliance calendar</div>
+    </div>
+  </div>
+  <div class="mr"><div class="mn">T. Mahlangu</div><div class="mt">Head of GRC</div></div>
+</div>
+
+<div class="nav">
+  <div class="nt active" onclick="showRP('overview')">Overview</div>
+  <div class="nt" onclick="showRP('annual')">Annual GRC report</div>
+  <div class="nt" onclick="showRP('exco')">ExCo dashboard</div>
+  <div class="nt" onclick="showRP('risk-owners')">Risk owner reports</div>
+  <div class="nt" onclick="showRP('submissions')">Submissions tracker</div>
+  <div class="nt" onclick="showRP('kri')">KRI dashboard</div>
+  <div class="nt" onclick="showRP('calendar')">Compliance calendar</div>
+</div>
+
+<!-- OVERVIEW -->
+<div id="rp-overview" class="pg active">
+  <div class="ph">
+    <div>
+      <div class="pt">Reporting and board pack artifact index</div>
+      <div class="ps">Documents BP-01 to BP-06 · Owner: T. Mahlangu · FY 2025 · Covers Board, ARC, ExCo, HODs, and group-wide audiences</div>
+    </div>
+    <span class="bdg bg2">6 reporting artifacts</span>
+  </div>
+
+  <div class="four">
+    <div class="met"><div class="ml">Board / ARC reports</div><div class="mv">5</div><div class="md">Quarterly cycle</div></div>
+    <div class="met"><div class="ml">ExCo dashboards</div><div class="mv">6</div><div class="md">Monthly cadence</div></div>
+    <div class="met"><div class="ml">Risk owner reports</div><div class="mv">7</div><div class="md">Per department, quarterly</div></div>
+    <div class="met"><div class="ml">Regulatory submissions tracked</div><div class="mv">18</div><div class="md">All regulators · 100% on time</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Reporting artifact register</span><span class="bdg bn2">Master index</span></div>
+    <table class="tbl">
+      <thead><tr><th>Ref</th><th>Report / artifact</th><th>Audience</th><th>Frequency</th><th>Owner</th><th>Distribution</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">BP-01</td><td>Annual GRC programme report</td><td>Board / ARC</td><td>Annual (Jan)</td><td>T. Mahlangu</td><td>Board pack</td><td><span class="bdg bw">FY2025 due Jan 2026</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">BP-02</td><td>GRC executive dashboard — one-page snapshot</td><td>CEO / ExCo</td><td>Monthly</td><td>T. Mahlangu</td><td>ExCo distribution list</td><td><span class="bdg bs">Jun 2025 current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">BP-03</td><td>Individual risk owner reports — per HOD</td><td>Department Heads (7)</td><td>Quarterly</td><td>Risk Manager</td><td>Direct to each HOD</td><td><span class="bdg bs">Q2 issued</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">BP-04</td><td>Regulatory submission tracker — live</td><td>GRC Committee / ARC</td><td>Live + quarterly summary</td><td>Compliance Officer</td><td>GRC Committee + ARC</td><td><span class="bdg bs">Active — 100% on time</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">BP-05</td><td>KRI dashboard — monthly</td><td>GRC Committee / ARC</td><td>Monthly</td><td>Risk Manager</td><td>GRC Committee</td><td><span class="bdg bs">Jul 2025 current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">BP-06</td><td>Group compliance calendar — all deadlines</td><td>All staff / HODs</td><td>Annual publish + live updates</td><td>Compliance Officer</td><td>Intranet + email</td><td><span class="bdg bs">FY 2025 published</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Reporting cadence — who gets what, when</span></div>
+      <div class="fld"><div class="fl">Board / ARC</div><div class="fv">Quarterly GRC report (T. Mahlangu presents). Annual GRC programme report (January). Quarterly risk register summary. Regulatory submissions tracker summary.</div></div>
+      <div class="fld"><div class="fl">CEO</div><div class="fv">Monthly ExCo one-page dashboard. Immediate notification of any critical risk breach or material regulatory event within 24 hours.</div></div>
+      <div class="fld"><div class="fl">ExCo</div><div class="fv">Monthly ExCo dashboard. Quarterly GRC Committee minutes. Any regulatory correspondence requiring ExCo awareness.</div></div>
+      <div class="fld"><div class="fl">Department Heads</div><div class="fv">Quarterly individual risk owner reports — tailored to their BU risks and controls. Compliance calendar. MSA results feedback.</div></div>
+      <div class="fld"><div class="fl">All staff</div><div class="fv">Group compliance calendar (intranet). Compliance training notifications. Policy update alerts.</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">FY 2025 report issuance — status</span></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>Q1 2025 Board GRC report</span><span style="font-family:var(--font-mono);">Issued Apr 2025</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>Q2 2025 Board GRC report</span><span style="font-family:var(--font-mono);">Issued Jul 2025</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>ExCo monthly dashboards (6 of 12)</span><span style="font-family:var(--font-mono);">50% complete</span></div><div class="pbw"><div class="pb pba" style="width:50%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>Risk owner reports — Q1 and Q2</span><span style="font-family:var(--font-mono);">Issued both quarters</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>Annual GRC report FY2025</span><span style="font-family:var(--font-mono);">Due Jan 2026</span></div><div class="pbw"><div class="pb" style="width:5%;background:var(--color-border-tertiary);"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ANNUAL REPORT -->
+<div id="rp-annual" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Annual GRC programme report — FY 2024</div>
+      <div class="ps">Document BP-01 · Issued January 2025 · Owner: T. Mahlangu · Board / ARC · Year-end comprehensive review of all GRC pillars</div>
+    </div>
+    <span class="bdg bs">FY2024 issued</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Programme performance — FY 2024 vs FY 2023</span></div>
+    <div style="height:220px;position:relative;margin-bottom:1rem;">
+      <canvas id="annualChart" role="img" aria-label="Bar chart comparing GRC pillar compliance scores between FY2023 and FY2024 across governance, risk management, compliance, AML, pension funds, and POPIA">FY2023 vs FY2024 compliance scores: Governance 78 vs 88, Risk 71 vs 82, Compliance 80 vs 91, AML 85 vs 91, Pension funds 88 vs 95, POPIA 55 vs 72.</canvas>
+    </div>
+    <div style="display:flex;gap:16px;font-size:12px;flex-wrap:wrap;">
+      <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#C4933F;"></span>FY 2023</span>
+      <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#185FA5;"></span>FY 2024</span>
+    </div>
+  </div>
+
+  <div class="three">
+    <div class="card" style="margin-bottom:0;">
+      <div class="ch"><span class="ct">Governance pillar</span></div>
+      <div class="annual-section">
+        <div class="annual-score"><span class="annual-num" style="color:#3B6D11;">88%</span><div><div class="annual-denom">compliance</div><div style="font-size:11px;color:var(--color-text-success);">↑ 10pp vs FY2023</div></div></div>
+        <div class="pbw" style="height:8px;margin-bottom:12px;"><div class="pb pbg" style="width:88%;height:8px;"></div></div>
+      </div>
+      <div class="fld"><div class="fl">Maturity level</div><div class="fv"><span class="maturity-pill mp-l3">3.4 / 5 — Defined</span></div></div>
+      <div class="fld"><div class="fl">Key achievement</div><div class="fv">Board Charter reviewed. King IV register completed — 16 of 17 principles applied. Board evaluation score 4.1/5.</div></div>
+      <div class="fld"><div class="fl">FY2025 priority</div><div class="fv">Shareholder Engagement Policy renewal. Technology NED recruitment. External board evaluation.</div></div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="ch"><span class="ct">Risk management pillar</span></div>
+      <div class="annual-section">
+        <div class="annual-score"><span class="annual-num" style="color:#3B6D11;">82%</span><div><div class="annual-denom">compliance</div><div style="font-size:11px;color:var(--color-text-success);">↑ 11pp vs FY2023</div></div></div>
+        <div class="pbw" style="height:8px;margin-bottom:12px;"><div class="pb pbg" style="width:82%;height:8px;"></div></div>
+      </div>
+      <div class="fld"><div class="fl">Maturity level</div><div class="fv"><span class="maturity-pill mp-l3">3.0 / 5 — Defined</span></div></div>
+      <div class="fld"><div class="fl">Key achievement</div><div class="fv">42 risks documented. Risk appetite statement updated. Critical risks reduced from 7 to 5. KRI library established — 24 indicators.</div></div>
+      <div class="fld"><div class="fl">FY2025 priority</div><div class="fv">Scenario analysis programme. GRC platform for real-time dashboards. Close 3 remaining critical risks.</div></div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="ch"><span class="ct">Compliance pillar</span></div>
+      <div class="annual-section">
+        <div class="annual-score"><span class="annual-num" style="color:#3B6D11;">91%</span><div><div class="annual-denom">compliance</div><div style="font-size:11px;color:var(--color-text-success);">↑ 11pp vs FY2023</div></div></div>
+        <div class="pbw" style="height:8px;margin-bottom:12px;"><div class="pb pbg" style="width:91%;height:8px;"></div></div>
+      </div>
+      <div class="fld"><div class="fl">Maturity level</div><div class="fv"><span class="maturity-pill mp-l3">3.2 / 5 — Defined</span></div></div>
+      <div class="fld"><div class="fl">Key achievement</div><div class="fv">Regulatory universe mapped — 32 obligations. 100% submission timeliness. Zero material regulatory breaches. FSCA inspection — satisfactory.</div></div>
+      <div class="fld"><div class="fl">FY2025 priority</div><div class="fv">COFI Act preparedness. POPIA programme completion. Compliance monitoring programme automation.</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem;">
+    <div class="ch"><span class="ct">FY 2024 annual report — key summary statistics</span></div>
+    <table class="tbl">
+      <thead><tr><th>Metric</th><th>FY 2022</th><th>FY 2023</th><th>FY 2024</th><th>Trend</th><th>FY 2025 target</th></tr></thead>
+      <tbody>
+        <tr><td>Overall GRC compliance score</td><td style="font-family:var(--font-mono);">73%</td><td style="font-family:var(--font-mono);">78%</td><td style="font-family:var(--font-mono);">88%</td><td style="color:var(--color-text-success);">↑ 10pp</td><td>≥ 95%</td></tr>
+        <tr><td>Critical risks at year-end</td><td style="font-family:var(--font-mono);">9</td><td style="font-family:var(--font-mono);">7</td><td style="font-family:var(--font-mono);">5</td><td style="color:var(--color-text-success);">↓ improving</td><td>≤ 2</td></tr>
+        <tr><td>Regulatory submissions on time</td><td style="font-family:var(--font-mono);">94%</td><td style="font-family:var(--font-mono);">97%</td><td style="font-family:var(--font-mono);">100%</td><td style="color:var(--color-text-success);">↑ improving</td><td>100%</td></tr>
+        <tr><td>Material regulatory breaches</td><td style="font-family:var(--font-mono);">1</td><td style="font-family:var(--font-mono);">0</td><td style="font-family:var(--font-mono);">0</td><td style="color:var(--color-text-success);">↔ maintained</td><td>0</td></tr>
+        <tr><td>STRs filed</td><td style="font-family:var(--font-mono);">2</td><td style="font-family:var(--font-mono);">2</td><td style="font-family:var(--font-mono);">4</td><td style="color:var(--color-text-warning);">↑ more detected</td><td>All within 15 days</td></tr>
+        <tr><td>Compliance training completion</td><td style="font-family:var(--font-mono);">76%</td><td style="font-family:var(--font-mono);">84%</td><td style="font-family:var(--font-mono);">91%</td><td style="color:var(--color-text-success);">↑ improving</td><td>98%</td></tr>
+        <tr><td>GRC programme maturity score</td><td style="font-family:var(--font-mono);">2.4</td><td style="font-family:var(--font-mono);">2.7</td><td style="font-family:var(--font-mono);">3.0</td><td style="color:var(--color-text-success);">↑ improving</td><td>3.5 by Dec 2025</td></tr>
+        <tr><td>Policy library — current documents</td><td style="font-family:var(--font-mono);">38</td><td style="font-family:var(--font-mono);">43</td><td style="font-family:var(--font-mono);">47</td><td style="color:var(--color-text-success);">↑ growing</td><td>50+</td></tr>
+        <tr><td>KI fit and proper compliance</td><td style="font-family:var(--font-mono);">100%</td><td style="font-family:var(--font-mono);">100%</td><td style="font-family:var(--font-mono);">100%</td><td style="color:var(--color-text-success);">↔ maintained</td><td>100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- EXCO DASHBOARD -->
+<div id="rp-exco" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">GRC executive dashboard — July 2025</div>
+      <div class="ps">Document BP-02 · One-page monthly snapshot · Owner: T. Mahlangu · Audience: CEO and ExCo · Distributed by 5th of each month</div>
+    </div>
+    <span class="bdg bs">July 2025</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">One-page design principle</div>
+      <div class="ad">The ExCo dashboard is designed to be read in under 3 minutes. It shows the overall GRC health, the three most critical items requiring ExCo attention, the compliance score, open critical risks, and key milestones for the month. It deliberately omits detail — the GRC Committee minutes and quarterly ARC report carry the detail. ExCo members should finish reading this knowing exactly what the GRC position is and what decisions, if any, they need to make.</div>
+    </div>
+  </div>
+
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.25rem;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid var(--color-border-tertiary);">
+      <div>
+        <div style="font-size:10px;color:var(--color-text-secondary);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;">GRC executive summary · July 2025</div>
+        <div style="font-size:16px;font-weight:500;">Group GRC — monthly snapshot</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:var(--color-text-secondary);">Prepared by</div>
+        <div style="font-size:12px;font-weight:500;">T. Mahlangu · Head of GRC</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:1.25rem;">
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center;">
+        <div style="font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">Overall GRC score</div>
+        <div style="font-size:26px;font-weight:500;color:#3B6D11;font-family:var(--font-mono);">94%</div>
+        <div style="font-size:11px;color:var(--color-text-success);">↑ 3pp vs Q1</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center;">
+        <div style="font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">Critical risks</div>
+        <div style="font-size:26px;font-weight:500;color:#A32D2D;font-family:var(--font-mono);">3</div>
+        <div style="font-size:11px;color:var(--color-text-danger);">Board attention</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center;">
+        <div style="font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">Submissions on time</div>
+        <div style="font-size:26px;font-weight:500;color:#3B6D11;font-family:var(--font-mono);">100%</div>
+        <div style="font-size:11px;color:var(--color-text-success);">12 of 12 YTD</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center;">
+        <div style="font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">Open audit findings</div>
+        <div style="font-size:26px;font-weight:500;color:#854F0B;font-family:var(--font-mono);">4</div>
+        <div style="font-size:11px;color:var(--color-text-warning);">1 overdue</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center;">
+        <div style="font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">GRC maturity</div>
+        <div style="font-size:26px;font-weight:500;font-family:var(--font-mono);">3.1</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Target 4.0 by 2027</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-bottom:1rem;">
+      <div>
+        <div style="font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:#854F0B;margin-bottom:8px;padding-bottom:3px;border-bottom:0.5px solid rgba(196,147,63,0.3);">3 items requiring ExCo attention</div>
+        <div style="padding:9px 12px;background:#FCEBEB;border-radius:var(--border-radius-md);border-left:3px solid #A32D2D;margin-bottom:6px;">
+          <div style="font-size:12px;font-weight:500;color:#A32D2D;margin-bottom:2px;">Cyber IRP — refresh overdue</div>
+          <div style="font-size:11px;color:#A32D2D;">Revised IRP due 31 Jul 2025. IT and GRC to confirm completion before month-end. ARC resolution outstanding.</div>
+        </div>
+        <div style="padding:9px 12px;background:#FAEEDA;border-radius:var(--border-radius-md);border-left:3px solid #854F0B;margin-bottom:6px;">
+          <div style="font-size:12px;font-weight:500;color:#854F0B;margin-bottom:2px;">AML Analyst vacancy — MLCO at 110% capacity</div>
+          <div style="font-size:11px;color:#854F0B;">Shortlist ready. Interviews this month. Hire by Sep 2025. Deloitte interim on standby.</div>
+        </div>
+        <div style="padding:9px 12px;background:#FAEEDA;border-radius:var(--border-radius-md);border-left:3px solid #854F0B;">
+          <div style="font-size:12px;font-weight:500;color:#854F0B;margin-bottom:2px;">COFI Act survey — due 31 Aug</div>
+          <div style="font-size:11px;color:#854F0B;">FSCA survey response in progress. GRC + Legal. No ExCo action needed this month — update Aug.</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:#854F0B;margin-bottom:8px;padding-bottom:3px;border-bottom:0.5px solid rgba(196,147,63,0.3);">Compliance scores — all frameworks</div>
+        <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>CISCA</span><span style="font-family:var(--font-mono);">97%</span></div><div class="pbw"><div class="pb pbg" style="width:97%;"></div></div></div>
+        <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>Pension Funds Act</span><span style="font-family:var(--font-mono);">95%</span></div><div class="pbw"><div class="pb pbg" style="width:95%;"></div></div></div>
+        <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>SARB prudential</span><span style="font-family:var(--font-mono);">100%</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+        <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>FICA / AML</span><span style="font-family:var(--font-mono);">91%</span></div><div class="pbw"><div class="pb pbg" style="width:91%;"></div></div></div>
+        <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>Regulation 28</span><span style="font-family:var(--font-mono);">89%</span></div><div class="pbw"><div class="pb pba" style="width:89%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>POPIA</span><span style="font-family:var(--font-mono);">78%</span></div><div class="pbw"><div class="pb pba" style="width:78%;"></div></div></div>
+      </div>
+    </div>
+
+    <div style="padding:10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-secondary);">
+      <span style="font-weight:500;color:var(--color-text-primary);">July milestones: </span>FICA training — 12% outstanding (deadline 31 Jul) · Naledi CPD top-up — booked 15 Aug · Cyber IRP refresh — due 31 Jul · Reg 28 Q3 report — due 31 Jul · SARB return — due 20 Jul
+    </div>
+  </div>
+</div>
+
+<!-- RISK OWNER REPORTS -->
+<div id="rp-risk-owners" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Individual risk owner reports</div>
+      <div class="ps">Document BP-03 · Q2 2025 · Owner: Thabo Mokoena (Risk Manager) · One report per HOD · Tailored to their BU risks and controls · Issued within 5 days of quarter end</div>
+    </div>
+    <span class="bdg bs">Q2 2025 — all issued</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Purpose of individual risk owner reports</div>
+      <div class="ad">Each Department Head receives a personalised report covering only the risks and controls relevant to their function. The report shows their risk register status, control effectiveness, open action items, and their MSA result. It holds HODs accountable as first-line risk owners without overwhelming them with Group-level risk information that is not their responsibility. GRC challenges any self-assessment that appears overstated.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;">
+    <div class="risk-owner-card">
+      <div class="ro-header">
+        <div class="ro-avatar" style="background:var(--color-background-info);color:var(--color-text-info);">CIO</div>
+        <div>
+          <div class="ro-name">Investment Management</div>
+          <div class="ro-dept">Chief Investment Officer · Q2 2025</div>
+        </div>
+        <span class="bdg bs">Good</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;">14</div><div style="font-size:10px;color:var(--color-text-secondary);">Total risks</div></div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;color:#854F0B;">2</div><div style="font-size:10px;color:var(--color-text-secondary);">High risk</div></div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;color:#3B6D11;">4.2</div><div style="font-size:10px;color:var(--color-text-secondary);">Ctrl score</div></div>
+      </div>
+      <div class="ro-risk"><div class="ro-sev sv-a"></div><div class="ro-risk-body"><div class="ro-risk-title">Cyber breach — investment systems</div><div class="ro-risk-meta">Residual: High · IRP refresh dependency · Owner CIO · Target: Aug 2025</div></div></div>
+      <div class="ro-risk"><div class="ro-sev sv-a"></div><div class="ro-risk-body"><div class="ro-risk-title">Reg 28 equity limit — 91% utilised</div><div class="ro-risk-meta">Amber threshold — daily monitoring active · No action required unless limit moves above 95%</div></div></div>
+      <div class="ro-risk" style="border-bottom:none;"><div class="ro-sev sv-g"></div><div class="ro-risk-body"><div class="ro-risk-title">Model risk — investment decisions</div><div class="ro-risk-meta">Low residual · Independent validation completed · Next review Dec 2025</div></div></div>
+    </div>
+
+    <div class="risk-owner-card">
+      <div class="ro-header">
+        <div class="ro-avatar" style="background:#EAF3DE;color:#3B6D11;">COO</div>
+        <div>
+          <div class="ro-name">Operations</div>
+          <div class="ro-dept">Chief Operating Officer · Q2 2025</div>
+        </div>
+        <span class="bdg bw">Adequate</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;">12</div><div style="font-size:10px;color:var(--color-text-secondary);">Total risks</div></div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;color:#A32D2D;">4</div><div style="font-size:10px;color:var(--color-text-secondary);">Gaps noted</div></div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;color:#854F0B;">3.2</div><div style="font-size:10px;color:var(--color-text-secondary);">Ctrl score</div></div>
+      </div>
+      <div class="ro-risk"><div class="ro-sev sv-r"></div><div class="ro-risk-body"><div class="ro-risk-title">Third-party DDQ — 3 suppliers outdated</div><div class="ro-risk-meta">Critical · Enhanced DDQ rollout due Sep 2025 · 1 of 3 completed · GRC monitoring</div></div></div>
+      <div class="ro-risk"><div class="ro-sev sv-a"></div><div class="ro-risk-body"><div class="ro-risk-title">BCP testing — gaps identified</div><div class="ro-risk-meta">GRC downgraded from adequate to weak · IRP and BCP refresh linked · Target Dec 2025</div></div></div>
+      <div class="ro-risk" style="border-bottom:none;"><div class="ro-sev sv-a"></div><div class="ro-risk-body"><div class="ro-risk-title">POPIA data mapping — not yet started</div><div class="ro-risk-meta">Operations PIIA due Sep 2025 · Privacy Officer to visit · Supplier data inventory needed</div></div></div>
+    </div>
+
+    <div class="risk-owner-card">
+      <div class="ro-header">
+        <div class="ro-avatar" style="background:#FAEEDA;color:#854F0B;">DST</div>
+        <div>
+          <div class="ro-name">Distribution / client services</div>
+          <div class="ro-dept">Distribution Head · Q2 2025</div>
+        </div>
+        <span class="bdg bw">Needs improvement</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;">10</div><div style="font-size:10px;color:var(--color-text-secondary);">Total risks</div></div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;color:#A32D2D;">3</div><div style="font-size:10px;color:var(--color-text-secondary);">Gaps</div></div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;color:#A32D2D;">3.1</div><div style="font-size:10px;color:var(--color-text-secondary);">Ctrl score</div></div>
+      </div>
+      <div style="padding:8px;background:#FCEBEB;border-radius:var(--border-radius-md);margin-bottom:8px;font-size:11px;color:#A32D2D;">GRC challenge: CDD gap understated in MSA. RCF-2025-007 highlighted control failures in this BU. Enhanced monitoring in place.</div>
+      <div class="ro-risk"><div class="ro-sev sv-r"></div><div class="ro-risk-body"><div class="ro-risk-title">CDD process — post RCF-2025-007</div><div class="ro-risk-meta">Critical · New CDD form v4.2 now in use · R1M system gate active · Staff retrained</div></div></div>
+      <div class="ro-risk"><div class="ro-sev sv-a"></div><div class="ro-risk-body"><div class="ro-risk-title">FICA training — 21% outstanding (Distribution)</div><div class="ro-risk-meta">Urgent · MLCO session 15 Jul 2025 · Access restrictions from 31 Jul if not complete</div></div></div>
+      <div class="ro-risk" style="border-bottom:none;"><div class="ro-sev sv-g"></div><div class="ro-risk-body"><div class="ro-risk-title">TCF outcome monitoring — compliant</div><div class="ro-risk-meta">2 complaints resolved within SLA Q2 · Outcome 6 — no gaps · Monthly monitoring active</div></div></div>
+    </div>
+
+    <div class="risk-owner-card">
+      <div class="ro-header">
+        <div class="ro-avatar" style="background:var(--color-background-info);color:var(--color-text-info);">CFO</div>
+        <div>
+          <div class="ro-name">Finance</div>
+          <div class="ro-dept">Chief Financial Officer · Q2 2025</div>
+        </div>
+        <span class="bdg bs">Excellent</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;">11</div><div style="font-size:10px;color:var(--color-text-secondary);">Total risks</div></div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;color:#3B6D11;">0</div><div style="font-size:10px;color:var(--color-text-secondary);">Gaps</div></div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center;"><div style="font-family:var(--font-mono);font-size:16px;color:#3B6D11;">4.7</div><div style="font-size:10px;color:var(--color-text-secondary);">Ctrl score</div></div>
+      </div>
+      <div class="ro-risk"><div class="ro-sev sv-g"></div><div class="ro-risk-body"><div class="ro-risk-title">SARB monthly returns — 100% on time</div><div class="ro-risk-meta">All FY2025 returns filed on time · Dual sign-off process operating effectively · No exceptions</div></div></div>
+      <div class="ro-risk"><div class="ro-sev sv-g"></div><div class="ro-risk-body"><div class="ro-risk-title">Financial reporting controls</div><div class="ro-risk-meta">Daily reconciliations complete · Dual authorisation for all payments ≥ R50K · No exceptions</div></div></div>
+      <div class="ro-risk" style="border-bottom:none;"><div class="ro-sev sv-g"></div><div class="ro-risk-body"><div class="ro-risk-title">Annual financial statements — FSCA</div><div class="ro-risk-meta">FY2024 filed 28 March 2025 · External audit unqualified · FY2025 audit appointment Q4 Board agenda</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBMISSIONS TRACKER -->
+<div id="rp-submissions" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Regulatory submission tracker — live</div>
+      <div class="ps">Document BP-04 · Live document · Owner: Naledi Pieterse · All submissions to FSCA, SARB, FIC, Information Regulator · Updated on each submission</div>
+    </div>
+    <span class="bdg bs">18 tracked · 100% on time</span>
+  </div>
+
+  <div class="four">
+    <div class="met"><div class="ml">Total submissions FY25</div><div class="mv">18</div><div class="md">All regulators</div></div>
+    <div class="met"><div class="ml">Filed on time</div><div class="mv">15</div><div class="md up">100% to date</div></div>
+    <div class="met"><div class="ml">Due in next 30 days</div><div class="mv">3</div><div class="md">All on track</div></div>
+    <div class="met"><div class="ml">Late submissions YTD</div><div class="mv">0</div><div class="md up">Clean record</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Full submission register — FY 2025</span></div>
+    <div style="overflow-x:auto;">
+      <table class="tbl" style="min-width:700px;">
+        <thead><tr><th>Submission</th><th>Regulator</th><th>Freq</th><th>Q1 due</th><th>Q1 filed</th><th>Q2 due</th><th>Q2 filed</th><th>Q3 due</th><th>Q3 status</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly prudential return (×6)</td><td>SARB</td><td>Monthly</td><td>20 Jan–Mar</td><td><span class="bdg bs" style="font-size:9px;">All on time</span></td><td>20 Apr–Jun</td><td><span class="bdg bs" style="font-size:9px;">All on time</span></td><td>20 Jul–Sep</td><td><span class="bdg bw" style="font-size:9px;">Jul on track</span></td><td>Finance / GRC</td></tr>
+          <tr><td>Regulation 28 quarterly report</td><td>FSCA</td><td>Quarterly</td><td>31 Mar</td><td><span class="bdg bs" style="font-size:9px;">28 Mar</span></td><td>30 Jun</td><td><span class="bdg bs" style="font-size:9px;">27 Jun</span></td><td>31 Jul 2025</td><td><span class="bdg bw" style="font-size:9px;">Drafting</span></td><td>Compliance Officer</td></tr>
+          <tr><td>Annual compliance report — FSCA</td><td>FSCA</td><td>Annual</td><td>31 Mar</td><td><span class="bdg bs" style="font-size:9px;">28 Mar</span></td><td>—</td><td>—</td><td>Mar 2026</td><td><span class="bdg bn2" style="font-size:9px;">Planned</span></td><td>T. Mahlangu</td></tr>
+          <tr><td>Pension Fund AFS — FSCA</td><td>FSCA</td><td>Annual</td><td>31 Mar</td><td><span class="bdg bs" style="font-size:9px;">28 Mar</span></td><td>—</td><td>—</td><td>Mar 2026</td><td><span class="bdg bn2" style="font-size:9px;">Planned</span></td><td>Finance / GRC</td></tr>
+          <tr><td>STR filings — suspicious transactions</td><td>FIC</td><td>On event</td><td>Feb, Mar</td><td><span class="bdg bs" style="font-size:9px;">Within 15 days</span></td><td>May</td><td><span class="bdg bs" style="font-size:9px;">Within 15 days</span></td><td>As required</td><td><span class="bdg bs" style="font-size:9px;">3 filed YTD</span></td><td>MLCO</td></tr>
+          <tr><td>Unclaimed benefit report — FSCA</td><td>FSCA</td><td>Annual</td><td>31 Mar</td><td><span class="bdg bs" style="font-size:9px;">28 Mar</span></td><td>—</td><td>—</td><td>Mar 2026</td><td><span class="bdg bn2" style="font-size:9px;">Planned</span></td><td>PF Admin / GRC</td></tr>
+          <tr><td>POPIA — Information Officer registration</td><td>Info Regulator</td><td>Once-off</td><td>—</td><td>—</td><td>May 2025</td><td><span class="bdg bs" style="font-size:9px;">Filed</span></td><td>—</td><td><span class="bdg bs" style="font-size:9px;">Registered</span></td><td>Privacy Officer</td></tr>
+          <tr><td>FIC voluntary disclosure</td><td>FIC</td><td>Ad hoc</td><td>—</td><td>—</td><td>22 Apr 2025</td><td><span class="bdg bs" style="font-size:9px;">Filed</span></td><td>—</td><td><span class="bdg bs" style="font-size:9px;">Acknowledged</span></td><td>MLCO / GRC</td></tr>
+          <tr><td>COFI Act preparedness survey</td><td>FSCA</td><td>Once-off</td><td>—</td><td>—</td><td>—</td><td>—</td><td>31 Aug 2025</td><td><span class="bdg bw" style="font-size:9px;">In progress</span></td><td>T. Mahlangu</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Upcoming submissions — next 60 days</span></div>
+    <div class="sub-row"><div class="rag rag-a"></div><div class="sub-body"><div class="sub-title">Regulation 28 Q3 2025 report</div><div class="sub-meta">Due 31 Jul 2025 · Naledi Pieterse drafting · Equity at 91% utilisation — narrative required</div></div><span class="bdg bw">Due 31 Jul</span></div>
+    <div class="sub-row"><div class="rag rag-a"></div><div class="sub-body"><div class="sub-title">SARB monthly return — July 2025</div><div class="sub-meta">Due 20 Jul 2025 · Finance preparation underway · Dual sign-off CFO + T. Mahlangu</div></div><span class="bdg bw">Due 20 Jul</span></div>
+    <div class="sub-row"><div class="rag rag-a"></div><div class="sub-body"><div class="sub-title">FSCA COFI preparedness survey</div><div class="sub-meta">Due 31 Aug 2025 · GRC + Legal workstream · Impact analysis in progress</div></div><span class="bdg bw">Due 31 Aug</span></div>
+    <div class="sub-row" style="border-bottom:none;"><div class="rag rag-g"></div><div class="sub-body"><div class="sub-title">SARB monthly return — August 2025</div><div class="sub-meta">Due 20 Aug 2025 · Standard cycle · No issues anticipated</div></div><span class="bdg bn2">Due 20 Aug</span></div>
+  </div>
+</div>
+
+<!-- KRI DASHBOARD -->
+<div id="rp-kri" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">KRI dashboard — July 2025</div>
+      <div class="ps">Document BP-05 · 24 KRIs · Owner: Thabo Mokoena · Monthly update · Amber / Red thresholds trigger immediate escalation to T. Mahlangu</div>
+    </div>
+    <span class="bdg bs">July 2025 current</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">KRI portfolio — current status overview</span></div>
+    <div style="height:200px;position:relative;margin-bottom:12px;">
+      <canvas id="kriChart" role="img" aria-label="Doughnut chart showing KRI status distribution: 14 green, 8 amber, 2 red out of 24 total KRIs">KRI status: 14 green (within appetite), 8 amber (approaching limit), 2 red (limit breached).</canvas>
+    </div>
+    <div style="display:flex;gap:16px;justify-content:center;font-size:12px;flex-wrap:wrap;">
+      <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:50%;background:#639922;"></span>Green — 14 KRIs (58%)</span>
+      <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:50%;background:#BA7517;"></span>Amber — 8 KRIs (33%)</span>
+      <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:50%;background:#E24B4A;"></span>Red — 2 KRIs (8%)</span>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Red KRIs — immediate action</span><span class="bdg bd">2 red</span></div>
+      <div class="kri-row"><div class="kri-dot kd-r"></div><div class="kri-body"><div class="kri-name">Cyber IRP — days since last test</div><div class="kri-meta">Red threshold: &gt;18 months · Current: 18 months · Refresh due 31 Jul 2025</div></div><div class="kri-val" style="color:var(--color-text-danger);">540d</div><div class="kri-trend" style="color:var(--color-text-danger);">↑</div></div>
+      <div class="kri-row" style="border-bottom:none;"><div class="kri-dot kd-r"></div><div class="kri-body"><div class="kri-name">POPIA PIIA completion rate</div><div class="kri-meta">Red threshold: &lt;50% BUs complete · Current: 43% (3/7) · Target Oct 2025</div></div><div class="kri-val" style="color:var(--color-text-danger);">43%</div><div class="kri-trend" style="color:var(--color-text-warning);">↑</div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Amber KRIs — heightened monitoring</span><span class="bdg bw">8 amber</span></div>
+      <div class="kri-row"><div class="kri-dot kd-a"></div><div class="kri-body"><div class="kri-name">FICA CDD backlog</div><div class="kri-meta">Amber: &gt;5 clients · Red: &gt;20 · Current: 12</div></div><div class="kri-val" style="color:var(--color-text-warning);">12</div><div class="kri-trend" style="color:var(--color-text-success);">↓</div></div>
+      <div class="kri-row"><div class="kri-dot kd-a"></div><div class="kri-body"><div class="kri-name">Reg 28 equity utilisation</div><div class="kri-meta">Amber: &gt;90% of 75% limit · Current: 91%</div></div><div class="kri-val" style="color:var(--color-text-warning);">91%</div><div class="kri-trend" style="color:var(--color-text-warning);">↑</div></div>
+      <div class="kri-row"><div class="kri-dot kd-a"></div><div class="kri-body"><div class="kri-name">FICA training completion</div><div class="kri-meta">Amber: &lt;90% · Red: &lt;80% · Current: 88%</div></div><div class="kri-val" style="color:var(--color-text-warning);">88%</div><div class="kri-trend" style="color:var(--color-text-success);">↑</div></div>
+      <div class="kri-row"><div class="kri-dot kd-a"></div><div class="kri-body"><div class="kri-name">KI fit and proper — CPD rate</div><div class="kri-meta">Amber: any shortfall being remediated · 1 shortfall (Naledi — Aug)</div></div><div class="kri-val" style="color:var(--color-text-warning);">75%</div><div class="kri-trend" style="color:var(--color-text-success);">↑</div></div>
+      <div class="kri-row" style="border-bottom:none;"><div class="kri-dot kd-a"></div><div class="kri-body"><div class="kri-name">GRC team vacancies</div><div class="kri-meta">Amber: 1 vacancy &gt;60 days · AML Analyst &gt;60 days</div></div><div class="kri-val" style="color:var(--color-text-warning);">1</div><div class="kri-trend">→</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Green KRIs — within appetite (selected)</span><span class="bdg bs">14 green</span></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;">
+      <div>
+        <div class="kri-row"><div class="kri-dot kd-g"></div><div class="kri-body"><div class="kri-name">Regulatory submissions on time</div><div class="kri-meta">Target: 100% · Current: 100%</div></div><div class="kri-val" style="color:var(--color-text-success);">100%</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+        <div class="kri-row"><div class="kri-dot kd-g"></div><div class="kri-body"><div class="kri-name">STR filing timeliness</div><div class="kri-meta">Target: 100% within 15 days · Current: 3/3</div></div><div class="kri-val" style="color:var(--color-text-success);">100%</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+        <div class="kri-row"><div class="kri-dot kd-g"></div><div class="kri-body"><div class="kri-name">Sanctions confirmed hits</div><div class="kri-meta">Target: 0 undetected · Current: 0</div></div><div class="kri-val" style="color:var(--color-text-success);">0</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+        <div class="kri-row" style="border-bottom:none;"><div class="kri-dot kd-g"></div><div class="kri-body"><div class="kri-name">Material regulatory breaches</div><div class="kri-meta">Target: 0 · Current: 0 (1 near-miss)</div></div><div class="kri-val" style="color:var(--color-text-success);">0</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+      </div>
+      <div style="border-left:0.5px solid var(--color-border-tertiary);padding-left:0;">
+        <div class="kri-row"><div class="kri-dot kd-g"></div><div class="kri-body"><div class="kri-name">Data backup recovery rate</div><div class="kri-meta">Target: 100% · Current: 100%</div></div><div class="kri-val" style="color:var(--color-text-success);">100%</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+        <div class="kri-row"><div class="kri-dot kd-g"></div><div class="kri-body"><div class="kri-name">Security patches applied (SLA)</div><div class="kri-meta">Target: ≥95% · Current: 97%</div></div><div class="kri-val" style="color:var(--color-text-success);">97%</div><div class="kri-trend" style="color:var(--color-text-success);">↑</div></div>
+        <div class="kri-row"><div class="kri-dot kd-g"></div><div class="kri-body"><div class="kri-name">Phishing simulation failure rate</div><div class="kri-meta">Target: &lt;15% · Current: 11%</div></div><div class="kri-val" style="color:var(--color-text-success);">11%</div><div class="kri-trend" style="color:var(--color-text-success);">↓</div></div>
+        <div class="kri-row" style="border-bottom:none;"><div class="kri-dot kd-g"></div><div class="kri-body"><div class="kri-name">Operational loss YTD</div><div class="kri-meta">Target: &lt;R7.5M · Current: R1.2M</div></div><div class="kri-val" style="color:var(--color-text-success);">R1.2M</div><div class="kri-trend" style="color:var(--color-text-success);">→</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLIANCE CALENDAR -->
+<div id="rp-calendar" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Group compliance calendar — FY 2025</div>
+      <div class="ps">Document BP-06 · Owner: Naledi Pieterse · Published to intranet January 2025 · All staff and HODs · Updated on any regulatory change</div>
+    </div>
+    <span class="bdg bs">Published — intranet</span>
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="month-header">July 2025</div>
+      <div class="cal-event ce-sarb">SARB monthly return — due 20 Jul · Finance / GRC</div>
+      <div class="cal-event ce-fsca">Reg 28 Q3 report — due 31 Jul · Compliance Officer</div>
+      <div class="cal-event ce-fic">FICA training deadline — 100% by 31 Jul · MLCO / HR</div>
+      <div class="cal-event ce-board">GRC Committee meeting — 1 Jul · T. Mahlangu chairs</div>
+      <div class="cal-event ce-internalreg">Cyber IRP refresh — due 31 Jul · IT / GRC</div>
+
+      <div class="month-header">August 2025</div>
+      <div class="cal-event ce-sarb">SARB monthly return — due 20 Aug · Finance / GRC</div>
+      <div class="cal-event ce-fsca">COFI Act preparedness survey — due 31 Aug · T. Mahlangu</div>
+      <div class="cal-event ce-fic">FICA CDD backlog clearance — due 31 Aug · MLCO</div>
+      <div class="cal-event ce-board">CPD top-up — Naledi Pieterse — due 31 Aug · GRC</div>
+      <div class="cal-event ce-internalreg">Retention schedule — CEO approval — due 31 Aug · GRC</div>
+      <div class="cal-event ce-board">Cloud vendor operator agreements — due 31 Aug · Legal</div>
+
+      <div class="month-header">September 2025</div>
+      <div class="cal-event ce-sarb">SARB monthly return — due 20 Sep · Finance / GRC</div>
+      <div class="cal-event ce-board">Trustee board meeting Q3 — 11 Sep · Co Secretary</div>
+      <div class="cal-event ce-board">Board meeting Q3 — Sep · T. Mahlangu presents</div>
+      <div class="cal-event ce-internalreg">Third-party DDQ rollout — due 30 Sep · Operations / GRC</div>
+      <div class="cal-event ce-internalreg">PF Admin PIIA — due 30 Sep · Privacy Officer</div>
+      <div class="cal-event ce-board">Board cyber induction — Sep · IT / T. Mahlangu</div>
+      <div class="cal-event ce-board">GRC platform RFP evaluation — Sep · T. Mahlangu</div>
+
+      <div class="month-header">October 2025</div>
+      <div class="cal-event ce-sarb">SARB monthly return — due 20 Oct · Finance / GRC</div>
+      <div class="cal-event ce-board">Board meeting Q3 — ARC — Oct · T. Mahlangu</div>
+      <div class="cal-event ce-fsca">POPIA data mapping — all BUs — due 31 Oct · Privacy Officer</div>
+      <div class="cal-event ce-board">Shareholder Engagement Policy — Board approval — Oct · CEO / GRC</div>
+      <div class="cal-event ce-internalreg">IT PIIA — due 31 Oct · Privacy Officer</div>
+      <div class="cal-event ce-board">Risk culture survey launch — Oct · T. Mahlangu / HR</div>
+    </div>
+
+    <div>
+      <div class="month-header">November 2025</div>
+      <div class="cal-event ce-sarb">SARB monthly return — due 20 Nov · Finance / GRC</div>
+      <div class="cal-event ce-board">ARC meeting Q4 — Nov · T. Mahlangu</div>
+      <div class="cal-event ce-board">Board cyber risk induction debrief — Nov · GRC</div>
+      <div class="cal-event ce-internalreg">King IV governance workshop — Nov · All GRC staff</div>
+      <div class="cal-event ce-board">Risk culture survey — close and analyse — Nov · T. Mahlangu</div>
+      <div class="cal-event ce-fic">Whistle-blower policy review — initiate — Nov · GRC</div>
+
+      <div class="month-header">December 2025</div>
+      <div class="cal-event ce-sarb">SARB monthly return — due 20 Dec · Finance / GRC</div>
+      <div class="cal-event ce-board">Trustee board meeting Q4 — 4 Dec · Co Secretary</div>
+      <div class="cal-event ce-board">Board meeting Q4 — Dec · T. Mahlangu presents</div>
+      <div class="cal-event ce-internalreg">Whistle-blower policy — Board approval — Dec · T. Mahlangu</div>
+      <div class="cal-event ce-board">D&amp;O insurance renewal — Dec · CFO / Co Secretary</div>
+      <div class="cal-event ce-fsca">Cross-border transfer assessment — due Dec · Privacy Officer</div>
+      <div class="cal-event ce-board">GRC platform vendor — contract signed — Dec · CEO</div>
+
+      <div class="month-header">January 2026</div>
+      <div class="cal-event ce-board">Annual GRC programme report — Board · T. Mahlangu</div>
+      <div class="cal-event ce-board">Board and ARC Terms of Reference — annual review</div>
+      <div class="cal-event ce-internalreg">All policy reviews — initiate annual cycle · GRC</div>
+      <div class="cal-event ce-board">De-PEPing assessment — T. Nkosi — Jan · MLCO</div>
+
+      <div class="month-header">March 2026</div>
+      <div class="cal-event ce-fsca">Annual compliance report — FSCA — due 31 Mar · T. Mahlangu</div>
+      <div class="cal-event ce-fsca">Pension Fund AFS — FSCA — due 31 Mar · Finance</div>
+      <div class="cal-event ce-fsca">Unclaimed benefits report — FSCA — due 31 Mar · PF Admin</div>
+      <div class="cal-event ce-board">Director independence declarations — due 31 Mar · Co Secretary</div>
+      <div class="cal-event ce-board">Trustee COI declarations — due 31 Mar · Co Secretary / GRC</div>
+
+      <div style="margin-top:14px;padding:10px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">
+        <div style="font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:8px;">Calendar legend</div>
+        <div style="display:flex;flex-direction:column;gap:5px;font-size:11px;">
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:2px;background:#E6F1FB;border-left:3px solid #185FA5;"></div>FSCA submission</div>
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:2px;background:#EAF3DE;border-left:3px solid #639922;"></div>SARB / prudential</div>
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:2px;background:#FAF3E0;border-left:3px solid #C4933F;"></div>FIC / FICA</div>
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:2px;background:var(--color-background-secondary);border-left:3px solid var(--color-border-secondary);"></div>Internal / Board</div>
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:2px;background:#F0EBF8;border-left:3px solid #7F77DD;"></div>Internal GRC programme</div>
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:2px;background:#FCEBEB;border-left:3px solid #E24B4A;"></div>Information Regulator</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showRP(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('rp-'+id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='annual' && !window.annualChartBuilt){buildAnnualChart(); window.annualChartBuilt=true;}
+  if(id==='kri' && !window.kriChartBuilt){buildKriChart(); window.kriChartBuilt=true;}
+}
+function buildAnnualChart(){
+  const ctx = document.getElementById('annualChart');
+  if(!ctx) return;
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['Governance','Risk mgmt','Compliance','AML / FICA','Pension funds','POPIA'],
+      datasets:[
+        {label:'FY 2023',data:[78,71,80,85,88,55],backgroundColor:'#C4933F',borderRadius:3},
+        {label:'FY 2024',data:[88,82,91,91,95,72],backgroundColor:'#185FA5',borderRadius:3}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        y:{min:50,max:100,ticks:{callback:v=>v+'%',font:{size:11}},grid:{color:'rgba(128,128,128,0.15)'}},
+        x:{ticks:{font:{size:11}},grid:{display:false}}
+      }
+    }
+  });
+}
+function buildKriChart(){
+  const ctx = document.getElementById('kriChart');
+  if(!ctx) return;
+  new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels:['Green — within appetite','Amber — approaching','Red — breached'],
+      datasets:[{data:[14,8,2],backgroundColor:['#639922','#BA7517','#E24B4A'],borderWidth:0,hoverOffset:4}]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,cutout:'65%',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.label+': '+ctx.raw+' KRIs'}}}
+    }
+  });
+}
+</script>
+
+<section id="about-this-portfolio" style="max-width:700px;margin:40px auto;padding:0 16px;font-family:Arial, Helvetica, sans-serif;color:#333;line-height:1.6;">
+  <h2 style="color:#1F3864;">About This Portfolio</h2>
+  <p>
+    This page is a self-directed learning project built to demonstrate practical GRC reporting
+    and Board pack design capability. "Group Holdings (Pty) Ltd" is a fictional company created
+    for this exercise — no real organization, board, executive, employee, or regulatory
+    submission is represented here. T. Mahlangu and other individuals named throughout are
+    fictional characters, not real people.
+  </p>
+  <p>
+    The annual GRC programme report, ExCo executive summary, individual risk owner reports,
+    regulatory submissions tracker, KRI dashboard, and group-wide compliance calendar reflect
+    independent research into real GRC reporting practice, applied to a simulated environment.
+    This is not a role I have held, and none of the submissions, ratings, or Board decisions
+    shown represent actual organizational activity.
+  </p>
+  <p style="font-weight:700;">Prepared by: Divan Gerber — Independent GRC Portfolio Project</p>
+</section>
